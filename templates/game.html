@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Detective — Case #{{ case_id }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-case-id="{{ case_id }}">
+  <div class="topbar">
+    <div class="brand">SQL Detective</div>
+    <div class="topbar-right">
+      <a href="{{ url_for('dashboard_page') }}" class="back-link">&larr; All Cases</a>
+      <span>{{ email }}</span>
+      <button class="btn btn-sm btn-danger" id="logoutBtn">Log Out</button>
+    </div>
+  </div>
+
+  <div class="game-wrap">
+    <div class="panel" id="headerPanel">
+      <h3 id="caseBadgeRow">Loading case…</h3>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar" style="width:0%"></div></div>
+      <div style="font-size:0.8rem;color:var(--text-dim)" id="progressLabel"></div>
+    </div>
+
+    <div class="game-grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="panel">
+          <h3>The Case</h3>
+          <div class="story-text" id="storyText">Loading…</div>
+        </div>
+
+        <div class="panel">
+          <h3>Database Schema</h3>
+          <div id="schemaPanel"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Investigator's Notes <span class="save-indicator" id="saveIndicator"></span></h3>
+          <textarea class="notes-area" id="notesArea" placeholder="Jot down your reasoning here — saved automatically."></textarea>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <div class="panel">
+          <h3>SQL Editor</h3>
+          <textarea id="sqlEditor" spellcheck="false" placeholder="SELECT * FROM ...;"></textarea>
+          <div class="editor-actions">
+            <button class="btn btn-primary" id="runQueryBtn">▶ Run Query</button>
+            <span style="font-size:0.78rem;color:var(--text-dim)">Read-only sandbox — SELECT statements only. Ctrl/Cmd+Enter to run.</span>
+          </div>
+        </div>
+
+        <div class="panel results-panel">
+          <h3>Query Results</h3>
+          <div id="resultsArea"><div style="color:var(--text-dim);font-size:0.85rem">Run a query to see results here.</div></div>
+        </div>
+
+        <div class="panel">
+          <h3>Query History</h3>
+          <div class="history-list" id="historyList"><div style="color:var(--text-dim);font-size:0.8rem">No queries yet.</div></div>
+        </div>
+
+        <div class="panel">
+          <h3>Submit Culprit</h3>
+          <div class="culprit-row">
+            <input type="text" id="culpritInput" placeholder="Full name of the culprit…">
+            <button class="btn btn-primary" id="submitCulpritBtn">Accuse</button>
+          </div>
+          <div class="verdict" id="verdictBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

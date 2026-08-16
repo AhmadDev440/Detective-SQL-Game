@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+instance/app.db
+case_dbs/*.db
+.venv/
+venv/

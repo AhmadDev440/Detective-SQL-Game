@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Detective — Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">SQL Detective</div>
+    <div class="topbar-right">
+      <span>{{ email }}</span>
+      <button class="btn btn-sm btn-danger" id="logoutBtn">Log Out</button>
+    </div>
+  </div>
+
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <h2>Your Cases</h2>
+    </div>
+
+    <div class="new-case-panel">
+      <h3>Start a new case</h3>
+      <div class="difficulty-row">
+        <div class="diff-chip easy active" data-diff="easy">Easy</div>
+        <div class="diff-chip medium" data-diff="medium">Medium</div>
+        <div class="diff-chip hard" data-diff="hard">Hard</div>
+        <button class="btn btn-primary" id="newCaseBtn" style="margin-left:auto">Generate New Case</button>
+      </div>
+    </div>
+
+    <div id="caseGrid" class="case-grid">
+      <div class="empty-state">Loading your cases…</div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
